@@ -1,0 +1,57 @@
+erDiagram
+    USERS ||--o{ CARDS : owns
+    USERS ||--o{ CATEGORIES : defines
+    USERS ||--o{ FIXED_EXPENSES : creates
+    USERS ||--o{ TRANSACTIONS : records
+
+    CARDS ||--o{ TRANSACTIONS : used_in
+    CATEGORIES ||--o{ TRANSACTIONS : classifies
+    FIXED_EXPENSES ||--o{ TRANSACTIONS : generates
+
+    USERS {
+        bigint id PK
+        string email
+        string password
+        string name
+        datetime created_at
+    }
+
+    CARDS {
+        bigint id PK
+        bigint user_id FK
+        string name
+        string type
+        string bank
+        datetime created_at
+    }
+
+    CATEGORIES {
+        bigint id PK
+        bigint user_id FK
+        string name
+        string type
+    }
+
+    FIXED_EXPENSES {
+        bigint id PK
+        bigint user_id FK
+        bigint category_id FK
+        bigint card_id FK
+        string name
+        decimal amount
+        int day_of_month
+        boolean active
+    }
+
+    TRANSACTIONS {
+        bigint id PK
+        bigint user_id FK
+        bigint card_id FK
+        bigint category_id FK
+        bigint fixed_expense_id FK
+        string type
+        decimal amount
+        date date
+        string description
+        datetime created_at
+    }
